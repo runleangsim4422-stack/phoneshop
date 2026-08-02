@@ -1,28 +1,60 @@
 package com.leangsim.phoneshope.controller;
 
 import com.leangsim.phoneshope.dto.BrandDTO;
+import com.leangsim.phoneshope.dto.PageDTO;
 import com.leangsim.phoneshope.entity.Brand;
+import com.leangsim.phoneshope.mapper.BrandMapper;
 import com.leangsim.phoneshope.service.BrandService;
-import com.leangsim.phoneshope.service.util.Mapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.querydsl.QPageRequest;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
 
 @RestController
 @RequestMapping("brands")
 public class BrandController {
 
-    @Autowired
-    private BrandService brandService;
+    private final BrandService brandService;
 
-    @RequestMapping(method = RequestMethod.POST)
-    public ResponseEntity<?> create(@RequestBody BrandDTO brandDTO){
-        Brand brand = Mapper.toBrank(brandDTO);
+    public BrandController(BrandService brandService) {
+        this.brandService = brandService;
+    }
+
+    @PostMapping
+    public ResponseEntity<?> create(@RequestBody BrandDTO brandDTO) {
+        Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
         brand = brandService.create(brand);
+        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));
+    }
 
-        return ResponseEntity.ok(Mapper.toBrandDTO(brand));
+    // GET /brands            -> all
+    // GET /brands?name=O     -> filtered
+    // GET /brands?id=3       -> filtered
+    @GetMapping
+    public ResponseEntity<?> getBrands(@RequestParam(required = false) Map<String, String> params) {
+        Page<Brand> page = brandService.getBrands(params);
+
+        PageDTO pageDTO = new PageDTO(page);
+       /* List<BrandDTO> brandDTOs = brandService.getBrands(params)
+                .stream()
+                .map(BrandMapper.INSTANCE::toBrandDTO)
+                .collect(Collectors.toList());
+                */
+
+        return ResponseEntity.ok(pageDTO);
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<?> getOneBrands(@PathVariable("id") Integer brandId) {
+        Brand brand = brandService.getById(brandId);
+        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));
+    }
+
+    @PutMapping("{id}")
+    public ResponseEntity<?> update(@PathVariable("id") Integer brandId, @RequestBody BrandDTO brandDTO) {
+        Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
+        Brand updatedBrand = brandService.update(brandId, brand);
+        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updatedBrand));
     }
 }
