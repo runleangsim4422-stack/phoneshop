@@ -2,8 +2,6 @@ package com.leangsim.phoneshope.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.Generated;
-import org.springframework.aot.generate.GeneratedTypeReference;
 
 @Data
 @Entity
