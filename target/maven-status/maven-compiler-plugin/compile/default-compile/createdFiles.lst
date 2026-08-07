@@ -1,6 +1,5 @@
 com\leangsim\phoneshope\mapper\BrandMapper.class
 com\leangsim\phoneshope\entity\Model.class
-com\leangsim\phoneshope\service\util\PageUtil.class
 com\leangsim\phoneshope\exception\APIException.class
 com\leangsim\phoneshope\dto\PaginationDTO.class
 com\leangsim\phoneshope\exception\ErrorResponse.class
@@ -9,9 +8,11 @@ com\leangsim\phoneshope\PhoneshopeApplication.class
 com\leangsim\phoneshope\dto\BrandDTO.class
 com\leangsim\phoneshope\repository\BrandRepository.class
 com\leangsim\phoneshope\dto\PageDTO.class
+com\leangsim\phoneshope\util\PageUtil.class
 com\leangsim\phoneshope\controller\BrandController.class
 com\leangsim\phoneshope\dto\PaginationDTO$PaginationDTOBuilder.class
 com\leangsim\phoneshope\entity\Brand.class
+com\leangsim\phoneshope\util\GeneralUtils.class
 com\leangsim\phoneshope\mapper\BrandMapperImpl.class
 com\leangsim\phoneshope\service\impl\BrandServiceImpl.class
 com\leangsim\phoneshope\service\BrandService.class

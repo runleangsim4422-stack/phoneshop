@@ -1,4 +1,4 @@
-package com.leangsim.phoneshope.service.util;
+package com.leangsim.phoneshope.util;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
 

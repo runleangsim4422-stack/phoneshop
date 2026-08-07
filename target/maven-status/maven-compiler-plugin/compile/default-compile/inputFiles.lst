@@ -1,3 +1,4 @@
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\config\CorsConfig.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\BrandController.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\BrandDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\PageDTO.java
@@ -13,6 +14,7 @@ D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\p
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\repository\BrandRepository.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\BrandService.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\impl\BrandServiceImpl.java
-D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\util\PageUtil.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\spec\BrandFilter.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\spec\BrandSpec.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\util\GeneralUtils.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\util\PageUtil.java

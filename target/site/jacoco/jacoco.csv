@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+phoneshope,com.leangsim.phoneshope.spec,BrandSpec,59,0,6,0,10,0,5,0,2,0
+phoneshope,com.leangsim.phoneshope.mapper,BrandMapper,5,0,0,0,1,0,1,0,1,0
+phoneshope,com.leangsim.phoneshope.mapper,BrandMapperImpl,39,0,4,0,13,0,5,0,3,0
+phoneshope,com.leangsim.phoneshope,PhoneshopeApplication,5,3,0,0,2,1,1,1,1,1
+phoneshope,com.leangsim.phoneshope.exception,GlogalExceptionHandler,14,3,0,0,4,1,1,1,1,1
+phoneshope,com.leangsim.phoneshope.exception,ResourceNotFoundException,0,16,0,0,0,2,0,1,0,1
+phoneshope,com.leangsim.phoneshope.controller,BrandController,52,6,0,0,11,3,4,1,4,1
+phoneshope,com.leangsim.phoneshope.dto,PageDTO,38,0,0,0,13,0,1,0,1,0
+phoneshope,com.leangsim.phoneshope.service.impl,BrandServiceImpl,101,27,16,0,24,6,10,4,2,4
+phoneshope,com.leangsim.phoneshope.util,GeneralUtils,3,25,0,2,1,6,1,5,1,4
+phoneshope,com.leangsim.phoneshope.util,PageUtil,18,0,4,0,6,0,3,0,1,0

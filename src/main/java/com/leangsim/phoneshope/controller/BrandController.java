@@ -6,13 +6,13 @@ import com.leangsim.phoneshope.entity.Brand;
 import com.leangsim.phoneshope.mapper.BrandMapper;
 import com.leangsim.phoneshope.service.BrandService;
 import org.springframework.data.domain.Page;
-import org.springframework.data.querydsl.QPageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
+//@CrossOrigin(origins = "http://localhost:4200")
 @RestController
-@RequestMapping("brands")
+@RequestMapping("/brands")
 public class BrandController {
 
     private final BrandService brandService;
