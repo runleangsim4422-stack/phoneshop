@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ModelController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">phoneshope</a> &gt; <a href="index.source.html" class="el_package">com.leangsim.phoneshope.controller</a> &gt; <span class="el_source">ModelController.java</span></div><h1>ModelController.java</h1><pre class="source lang-java linenums">package com.leangsim.phoneshope.controller;
+
+import com.leangsim.phoneshope.dto.ModelDTO;
+import com.leangsim.phoneshope.entity.Brand;
+import com.leangsim.phoneshope.entity.Model;
+import com.leangsim.phoneshope.service.BrandService;
+import com.leangsim.phoneshope.service.ModelService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;models&quot;)
+public class ModelController {
+
+    private final ModelService modelService;
+    private final BrandService brandService;
+
+<span class="fc" id="L20">    public ModelController(ModelService modelService, BrandService brandService) {</span>
+<span class="fc" id="L21">        this.modelService = modelService;</span>
+<span class="fc" id="L22">        this.brandService = brandService;</span>
+<span class="fc" id="L23">    }</span>
+
+    @PostMapping
+    public ResponseEntity&lt;?&gt; create(@RequestBody ModelDTO modelDTO) {
+<span class="nc" id="L27">        Model model = new Model();</span>
+<span class="nc" id="L28">        model.setName(modelDTO.getName());</span>
+
+<span class="nc bnc" id="L30" title="All 2 branches missed.">        if (modelDTO.getBrandId() != null) {</span>
+<span class="nc" id="L31">            Brand brand = brandService.getById(modelDTO.getBrandId());</span>
+<span class="nc" id="L32">            model.setBrand(brand);</span>
+        }
+
+<span class="nc" id="L35">        Model saved = modelService.save(model);</span>
+<span class="nc" id="L36">        return ResponseEntity.ok(toDTO(saved));</span>
+    }
+
+    @GetMapping
+    public ResponseEntity&lt;?&gt; getAll() {
+<span class="nc" id="L41">        List&lt;Model&gt; models = modelService.getAll();</span>
+<span class="nc" id="L42">        return ResponseEntity.ok(models.stream().map(this::toDTO).toList());</span>
+    }
+
+    @GetMapping(&quot;{id}&quot;)
+    public ResponseEntity&lt;?&gt; getById(@PathVariable Integer id) {
+<span class="nc" id="L47">        Model model = modelService.getById(id);</span>
+<span class="nc" id="L48">        return ResponseEntity.ok(toDTO(model));</span>
+    }
+
+    @GetMapping(&quot;brand/{brandId}&quot;)
+    public ResponseEntity&lt;?&gt; getByBrand(@PathVariable Integer brandId) {
+<span class="nc" id="L53">        List&lt;Model&gt; models = modelService.getByBrandId(brandId);</span>
+<span class="nc" id="L54">        return ResponseEntity.ok(models.stream().map(this::toDTO).toList());</span>
+    }
+
+    @PutMapping(&quot;{id}&quot;)
+    public ResponseEntity&lt;?&gt; update(@PathVariable Integer id, @RequestBody ModelDTO modelDTO) {
+<span class="nc" id="L59">        Model modelUpdate = new Model();</span>
+<span class="nc" id="L60">        modelUpdate.setName(modelDTO.getName());</span>
+
+<span class="nc bnc" id="L62" title="All 2 branches missed.">        if (modelDTO.getBrandId() != null) {</span>
+<span class="nc" id="L63">            Brand brand = new Brand();</span>
+<span class="nc" id="L64">            brand.setId(modelDTO.getBrandId());</span>
+<span class="nc" id="L65">            modelUpdate.setBrand(brand);</span>
+        }
+
+<span class="nc" id="L68">        Model updated = modelService.update(id, modelUpdate);</span>
+<span class="nc" id="L69">        return ResponseEntity.ok(toDTO(updated));</span>
+    }
+
+    // Helper method
+    private ModelDTO toDTO(Model model) {
+<span class="nc" id="L74">        ModelDTO dto = new ModelDTO();</span>
+<span class="nc" id="L75">        dto.setId(model.getId());</span>
+<span class="nc" id="L76">        dto.setName(model.getName());</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">        if (model.getBrand() != null) {</span>
+<span class="nc" id="L78">            dto.setBrandId(model.getBrand().getId());</span>
+        }
+<span class="nc" id="L80">        return dto;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -10,21 +10,22 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
+//@CrossOrigin(origins = &quot;http://localhost:4200&quot;)
 @RestController
-@RequestMapping(&quot;brands&quot;)
+@RequestMapping(&quot;/brands&quot;)
 public class BrandController {
 
     private final BrandService brandService;
 
-<span class="fc" id="L19">    public BrandController(BrandService brandService) {</span>
-<span class="fc" id="L20">        this.brandService = brandService;</span>
-<span class="fc" id="L21">    }</span>
+<span class="fc" id="L20">    public BrandController(BrandService brandService) {</span>
+<span class="fc" id="L21">        this.brandService = brandService;</span>
+<span class="fc" id="L22">    }</span>
 
     @PostMapping
     public ResponseEntity&lt;?&gt; create(@RequestBody BrandDTO brandDTO) {
-<span class="nc" id="L25">        Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);</span>
-<span class="nc" id="L26">        brand = brandService.create(brand);</span>
-<span class="nc" id="L27">        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));</span>
+<span class="nc" id="L26">        Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);</span>
+<span class="nc" id="L27">        brand = brandService.create(brand);</span>
+<span class="nc" id="L28">        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));</span>
     }
 
     // GET /brands            -&gt; all
@@ -32,29 +33,29 @@ public class BrandController {
     // GET /brands?id=3       -&gt; filtered
     @GetMapping
     public ResponseEntity&lt;?&gt; getBrands(@RequestParam(required = false) Map&lt;String, String&gt; params) {
-<span class="nc" id="L35">        Page&lt;Brand&gt; page = brandService.getBrands(params);</span>
+<span class="nc" id="L36">        Page&lt;Brand&gt; page = brandService.getBrands(params);</span>
 
-<span class="nc" id="L37">        PageDTO pageDTO = new PageDTO(page);</span>
+<span class="nc" id="L38">        PageDTO pageDTO = new PageDTO(page);</span>
        /* List&lt;BrandDTO&gt; brandDTOs = brandService.getBrands(params)
                 .stream()
                 .map(BrandMapper.INSTANCE::toBrandDTO)
                 .collect(Collectors.toList());
                 */
 
-<span class="nc" id="L44">        return ResponseEntity.ok(pageDTO);</span>
+<span class="nc" id="L45">        return ResponseEntity.ok(pageDTO);</span>
     }
 
     @GetMapping(&quot;{id}&quot;)
     public ResponseEntity&lt;?&gt; getOneBrands(@PathVariable(&quot;id&quot;) Integer brandId) {
-<span class="nc" id="L49">        Brand brand = brandService.getById(brandId);</span>
-<span class="nc" id="L50">        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));</span>
+<span class="nc" id="L50">        Brand brand = brandService.getById(brandId);</span>
+<span class="nc" id="L51">        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));</span>
     }
 
     @PutMapping(&quot;{id}&quot;)
     public ResponseEntity&lt;?&gt; update(@PathVariable(&quot;id&quot;) Integer brandId, @RequestBody BrandDTO brandDTO) {
-<span class="nc" id="L55">        Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);</span>
-<span class="nc" id="L56">        Brand updatedBrand = brandService.update(brandId, brand);</span>
-<span class="nc" id="L57">        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updatedBrand));</span>
+<span class="nc" id="L56">        Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);</span>
+<span class="nc" id="L57">        Brand updatedBrand = brandService.update(brandId, brand);</span>
+<span class="nc" id="L58">        return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updatedBrand));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
