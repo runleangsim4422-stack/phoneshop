@@ -79,6 +79,13 @@
 			<optional>true</optional>
 		</dependency>
 
+		<!-- SpringDoc OpenAPI (Swagger UI) - built against Spring Boot 4.1.0 -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.0.3</version>
+		</dependency>
+
 
 		<!-- MapStruct -->
 		<dependency>
@@ -179,6 +186,7 @@
 
 
 			</plugin>
+
 
 
 			<!-- JaCoCo Plugin - Code Coverage -->

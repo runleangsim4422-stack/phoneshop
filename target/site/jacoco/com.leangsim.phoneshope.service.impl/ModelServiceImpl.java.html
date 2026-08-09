@@ -3,57 +3,53 @@
 import com.leangsim.phoneshope.entity.Brand;
 import com.leangsim.phoneshope.entity.Model;
 import com.leangsim.phoneshope.exception.ResourceNotFoundException;
-import com.leangsim.phoneshope.repository.BrandRepository;
 import com.leangsim.phoneshope.repository.ModelRepository;
+import com.leangsim.phoneshope.service.BrandService;
 import com.leangsim.phoneshope.service.ModelService;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class ModelServiceImpl implements ModelService {
 
     private final ModelRepository modelRepository;
-    private final BrandRepository brandRepository;
-
-<span class="fc" id="L19">    public ModelServiceImpl(ModelRepository modelRepository, BrandRepository brandRepository) {</span>
-<span class="fc" id="L20">        this.modelRepository = modelRepository;</span>
-<span class="fc" id="L21">        this.brandRepository = brandRepository;</span>
-<span class="fc" id="L22">    }</span>
+    private final BrandService brandService;          // ← ប្រើ BrandService ជំនួស BrandRepository
 
     @Override
     public Model save(Model model) {
-<span class="nc" id="L26">        return modelRepository.save(model);</span>
+<span class="nc" id="L23">        return modelRepository.save(model);</span>
     }
 
     @Override
-    public Model getById(Integer id) {                          // ← method នេះសំខាន់
-<span class="nc" id="L31">        return modelRepository.findById(id)</span>
-<span class="nc" id="L32">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Model&quot;, id));</span>
+    public Model getById(Integer id) {
+<span class="nc" id="L28">        return modelRepository.findById(id)</span>
+<span class="nc" id="L29">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Model&quot;, id));</span>
     }
 
     @Override
     public List&lt;Model&gt; getAll() {
-<span class="nc" id="L37">        return modelRepository.findAll();</span>
+<span class="nc" id="L34">        return modelRepository.findAll();</span>
     }
 
     @Override
     public List&lt;Model&gt; getByBrandId(Integer brandId) {
-<span class="nc" id="L42">        return modelRepository.findByBrandId(brandId);</span>
+<span class="nc" id="L39">        return modelRepository.findByBrandId(brandId);</span>
     }
 
     @Override
     public Model update(Integer id, Model modelUpdate) {
-<span class="nc" id="L47">        Model model = getById(id);</span>
-<span class="nc" id="L48">        model.setName(modelUpdate.getName());</span>
+<span class="nc" id="L44">        Model model = getById(id);</span>
+<span class="nc" id="L45">        model.setName(modelUpdate.getName());</span>
 
-<span class="nc bnc" id="L50" title="All 4 branches missed.">        if (modelUpdate.getBrand() != null &amp;&amp; modelUpdate.getBrand().getId() != null) {</span>
-<span class="nc" id="L51">            Brand brand = brandRepository.findById(modelUpdate.getBrand().getId())</span>
-<span class="nc" id="L52">                    .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Brand&quot;, modelUpdate.getBrand().getId()));</span>
-<span class="nc" id="L53">            model.setBrand(brand);</span>
+<span class="nc bnc" id="L47" title="All 4 branches missed.">        if (modelUpdate.getBrand() != null &amp;&amp; modelUpdate.getBrand().getId() != null) {</span>
+<span class="nc" id="L48">            Brand brand = brandService.getById(modelUpdate.getBrand().getId());  // ← ប្រើ brandService</span>
+<span class="nc" id="L49">            model.setBrand(brand);</span>
         }
 
-<span class="nc" id="L56">        return modelRepository.save(model);</span>
+<span class="nc" id="L52">        return modelRepository.save(model);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -5,10 +5,13 @@ import com.leangsim.phoneshope.entity.Brand;
 import com.leangsim.phoneshope.entity.Model;
 import com.leangsim.phoneshope.service.BrandService;
 import com.leangsim.phoneshope.service.ModelService;
+import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 
 @RestController
 @RequestMapping("models")
@@ -55,7 +58,7 @@ public class ModelController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<?> update(@PathVariable Integer id, @RequestBody ModelDTO modelDTO) {
+    public ResponseEntity<?> update(@PathVariable Integer id, @RequestBody @NonNull ModelDTO modelDTO) {
         Model modelUpdate = new Model();
         modelUpdate.setName(modelDTO.getName());
 

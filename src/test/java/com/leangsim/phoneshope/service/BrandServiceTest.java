@@ -75,7 +75,7 @@ public class BrandServiceTest {
 
         //Then
         assertEquals(1, brandReturn.getId());
-        assertEquals("Apple", brandReturn.getName());   // ✅ កែហើយ
+        assertEquals("Apple", brandReturn.getName());
     }
 
     @Test

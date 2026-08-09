@@ -11,7 +11,7 @@ import org.mapstruct.factory.Mappers;
 public interface ModelMapper {
     ModelMapper INSTANCE = Mappers.getMapper(ModelMapper.class);
 
-    @Mapping(target = "brand", source = "modelId")
+    @Mapping(target = "brand", source = "brandId")
     Model toModel(ModelDTO dto);
 
     /*

@@ -28,3 +28,4 @@ com\leangsim\phoneshope\service\impl\BrandServiceImpl.class
 com\leangsim\phoneshope\spec\BrandSpec.class
 com\leangsim\phoneshope\dto\ModelDTO.class
 com\leangsim\phoneshope\exception\ResourceNotFoundException.class
+com\leangsim\phoneshope\config\SpringFoxConfig.class
