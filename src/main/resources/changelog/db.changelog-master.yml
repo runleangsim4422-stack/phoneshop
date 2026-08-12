@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: changelog/changes/001_init-db-master.yml
+  - include:
+      file: changelog/changes/002_insert-sample-data.yml

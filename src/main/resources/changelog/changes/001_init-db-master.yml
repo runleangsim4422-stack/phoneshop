@@ -1,0 +1,62 @@
+databaseChangeLog:
+  # Create brands table
+  - changeSet:
+      id: 001-create-brands
+      author: leangsim
+      changes:
+        - createTable:
+            tableName: brands
+            columns:
+              - column:
+                  name: brand_id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: brand_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+      rollback:
+        - dropTable:
+            tableName: brands
+
+  # Create model table
+  - changeSet:
+      id: 002-create-model
+      author: leangsim
+      changes:
+        - createTable:
+            tableName: model
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: brand_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: model
+            baseColumnNames: brand_id
+            referencedTableName: brands
+            referencedColumnNames: brand_id
+            constraintName: fk_model_brand
+      rollback:
+        - dropForeignKeyConstraint:
+            baseTableName: model
+            constraintName: fk_model_brand
+        - dropTable:
+            tableName: model

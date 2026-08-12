@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-insert-sample-brands
+      author: leangsim
+      changes:
+        - insert:
+            tableName: brands
+            columns:
+              - column:
+                  name: brand_name
+                  value: 'Apple'
+        - insert:
+            tableName: brands
+            columns:
+              - column:
+                  name: brand_name
+                  value: 'Samsung'
+
+  - changeSet:
+      id: 004-insert-sample-models
+      author: leangsim
+      changes:
+        - insert:
+            tableName: model
+            columns:
+              - column:
+                  name: name
+                  value: 'iPhone 15'
+              - column:
+                  name: brand_id
+                  valueNumeric: 1
+        - insert:
+            tableName: model
+            columns:
+              - column:
+                  name: name
+                  value: 'Galaxy S24'
+              - column:
+                  name: brand_id
+                  valueNumeric: 2

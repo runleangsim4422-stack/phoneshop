@@ -5,7 +5,6 @@ import com.leangsim.phoneshope.entity.Brand;
 import com.leangsim.phoneshope.entity.Model;
 import com.leangsim.phoneshope.service.BrandService;
 import com.leangsim.phoneshope.service.ModelService;
-import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +13,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("models")
+@RequestMapping("/models")
 public class ModelController {
 
     private final ModelService modelService;
