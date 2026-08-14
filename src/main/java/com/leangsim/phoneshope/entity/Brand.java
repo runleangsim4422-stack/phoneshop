@@ -13,7 +13,7 @@ public class Brand {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     @Column(name = "brand_id")
-    private Integer id;
+    private long id;
 
     @Column(name = "brand_name")
     private String name;

@@ -6,7 +6,7 @@ import javax.annotation.processing.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-08-12T10:54:49+0700",
+    date = "2026-08-14T13:49:15+0700",
     comments = "version: 1.6.3, compiler: javac, environment: Java 26.0.1 (Oracle Corporation)"
 )
 public class BrandMapperImpl implements BrandMapper {
@@ -19,7 +19,9 @@ public class BrandMapperImpl implements BrandMapper {
 
         Brand brand = new Brand();
 
-        brand.setId( dto.getId() );
+        if ( dto.getId() != null ) {
+            brand.setId( dto.getId() );
+        }
         brand.setName( dto.getName() );
 
         return brand;
@@ -33,7 +35,7 @@ public class BrandMapperImpl implements BrandMapper {
 
         BrandDTO brandDTO = new BrandDTO();
 
-        brandDTO.setId( entity.getId() );
+        brandDTO.setId( (int) entity.getId() );
         brandDTO.setName( entity.getName() );
 
         return brandDTO;

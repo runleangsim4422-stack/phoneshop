@@ -28,13 +28,13 @@ public class BrandServiceImpl implements BrandService {
     }
 
     @Override
-    public Brand getById(Integer id) {
+    public Brand getById(Long id) {
         return brandRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Brand", id));
     }
 
     @Override
-    public Brand update(Integer id, Brand brandUpdate) {
+    public Brand update(Long id, Brand brandUpdate) {
         Brand brand = getById(id);
         brand.setName(brandUpdate.getName());
         return brandRepository.save(brand);
@@ -55,7 +55,7 @@ public class BrandServiceImpl implements BrandService {
             String idParam = params.get("id");
             if (idParam != null && !idParam.isBlank()) {
                 try {
-                    brandFilter.setId(Integer.parseInt(idParam));
+                    brandFilter.setId(Long.parseLong(idParam));
                 } catch (NumberFormatException e) {
                     throw new IllegalArgumentException("Invalid id parameter: " + idParam);
                 }

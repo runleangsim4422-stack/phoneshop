@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-08-12T10:54:49+0700",
+    date = "2026-08-14T13:49:16+0700",
     comments = "version: 1.6.3, compiler: javac, environment: Java 26.0.1 (Oracle Corporation)"
 )
 @Component
@@ -27,7 +27,9 @@ public class ModelMapperImpl implements ModelMapper {
         Model model = new Model();
 
         model.setBrand( brandService.getById( dto.getBrandId() ) );
-        model.setId( dto.getId() );
+        if ( dto.getId() != null ) {
+            model.setId( dto.getId() );
+        }
         model.setName( dto.getName() );
 
         return model;

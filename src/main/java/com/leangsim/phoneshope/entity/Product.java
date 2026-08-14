@@ -1,0 +1,37 @@
+package com.leangsim.phoneshope.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.math.BigDecimal;
+
+@Data
+@Entity
+@Table(name = "products", uniqueConstraints = {@UniqueConstraint(columnNames = {"model_id","color_i"})})
+public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "product_id")
+    private Long id;                    // ប្រើ Long ជំនួស long (អាច null)
+
+    @Column(name = "product_name", unique = true, nullable = false)
+    private String name;
+
+    @Column(name = "image_path")
+    private String imagePath;
+
+    @Column(name = "available_unit")
+    private Integer availableUnit;
+
+    @ManyToOne
+    @JoinColumn(name = "model_id")
+    private Model model;
+
+    @ManyToOne
+    @JoinColumn(name = "color_id")
+    private Color color;
+
+    @Column(name = "sale_price", precision = 12, scale = 2)
+    private BigDecimal salePrice;
+}

@@ -5,8 +5,8 @@ import java.util.List;
 
 public interface ModelService {
     Model save(Model model);
-    Model getById(Integer id);
     List<Model> getAll();
-    List<Model> getByBrandId(Integer brandId);
-    Model update(Integer id, Model modelUpdate);
+    Model getById(Long id);
+    List<Model> getByBrandId(Long brandId);
+    Model update(Long id, Model modelUpdate);
 }

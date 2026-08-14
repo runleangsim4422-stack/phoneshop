@@ -5,12 +5,10 @@ import com.leangsim.phoneshope.entity.Brand;
 import com.leangsim.phoneshope.entity.Model;
 import com.leangsim.phoneshope.service.BrandService;
 import com.leangsim.phoneshope.service.ModelService;
-import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 
 @RestController
 @RequestMapping("/models")
@@ -45,25 +43,25 @@ public class ModelController {
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<?> getById(@PathVariable Integer id) {
+    public ResponseEntity<?> getById(@PathVariable Long id) {          // ← Long
         Model model = modelService.getById(id);
         return ResponseEntity.ok(toDTO(model));
     }
 
     @GetMapping("brand/{brandId}")
-    public ResponseEntity<?> getByBrand(@PathVariable Integer brandId) {
+    public ResponseEntity<?> getByBrand(@PathVariable Long brandId) {  // ← Long
         List<Model> models = modelService.getByBrandId(brandId);
         return ResponseEntity.ok(models.stream().map(this::toDTO).toList());
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<?> update(@PathVariable Integer id, @RequestBody @NonNull ModelDTO modelDTO) {
+    public ResponseEntity<?> update(@PathVariable Long id,             // ← Long
+                                    @RequestBody ModelDTO modelDTO) {
         Model modelUpdate = new Model();
         modelUpdate.setName(modelDTO.getName());
 
         if (modelDTO.getBrandId() != null) {
-            Brand brand = new Brand();
-            brand.setId(modelDTO.getBrandId());
+            Brand brand = brandService.getById(modelDTO.getBrandId());
             modelUpdate.setBrand(brand);
         }
 
@@ -71,7 +69,6 @@ public class ModelController {
         return ResponseEntity.ok(toDTO(updated));
     }
 
-    // Helper method
     private ModelDTO toDTO(Model model) {
         ModelDTO dto = new ModelDTO();
         dto.setId(model.getId());
