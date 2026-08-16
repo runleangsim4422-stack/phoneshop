@@ -1,6 +1,7 @@
 package com.leangsim.phoneshope.controller;
 
 import com.leangsim.phoneshope.dto.PageDTO;
+import com.leangsim.phoneshope.dto.PriceDTO;
 import com.leangsim.phoneshope.dto.ProductDTO;
 import com.leangsim.phoneshope.dto.ProductImportDTO;
 import com.leangsim.phoneshope.entity.Product;
@@ -64,4 +65,12 @@ public class ProductController {
         productService.importProduct(importDTO);
         return ResponseEntity.ok("Import success");
     }
+
+
+    @PostMapping("{productId}/setSalePrice")
+    public ResponseEntity<?> setSalePrice(@PathVariable Long productId, @RequestBody PriceDTO priceDTO){
+        productService.setSalePrice(productId,priceDTO.getPrice());
+        return ResponseEntity.ok("Set Sale Price success");
+    }
+
 }

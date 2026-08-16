@@ -1,3 +1,4 @@
+com\leangsim\phoneshope\dto\SaleResponseDTO.class
 com\leangsim\phoneshope\config\CorsConfig.class
 com\leangsim\phoneshope\spec\BrandFilter.class
 com\leangsim\phoneshope\mapper\ProductMapperImpl.class
@@ -9,10 +10,12 @@ com\leangsim\phoneshope\exception\GlogalExceptionHandler.class
 com\leangsim\phoneshope\service\ColorService.class
 com\leangsim\phoneshope\mapper\BrandMapper.class
 com\leangsim\phoneshope\mapper\ModelMapperImpl.class
+com\leangsim\phoneshope\controller\SaleController.class
 com\leangsim\phoneshope\service\impl\ProductServiceImpl.class
 com\leangsim\phoneshope\repository\ProductImportHistoryRepository.class
 com\leangsim\phoneshope\dto\PaginationDTO.class
 com\leangsim\phoneshope\entity\Color.class
+com\leangsim\phoneshope\dto\PriceDTO.class
 com\leangsim\phoneshope\PhoneshopeApplication.class
 com\leangsim\phoneshope\repository\ColorRepository.class
 com\leangsim\phoneshope\service\impl\ModelServiceImpl.class
@@ -20,6 +23,7 @@ com\leangsim\phoneshope\dto\ProductDTO.class
 com\leangsim\phoneshope\entity\Product.class
 com\leangsim\phoneshope\mapper\ModelMapper.class
 com\leangsim\phoneshope\mapper\BrandMapperImpl.class
+com\leangsim\phoneshope\repository\SaleRepository.class
 com\leangsim\phoneshope\service\impl\BrandServiceImpl.class
 com\leangsim\phoneshope\spec\BrandSpec.class
 com\leangsim\phoneshope\entity\SaleDetail.class
@@ -27,18 +31,23 @@ com\leangsim\phoneshope\config\SpringFoxConfig.class
 com\leangsim\phoneshope\service\impl\ColorServiceImpl.class
 com\leangsim\phoneshope\controller\ProductController.class
 com\leangsim\phoneshope\entity\Model.class
+com\leangsim\phoneshope\service\impl\SaleServiceImpl.class
 com\leangsim\phoneshope\dto\ProductImportDTO.class
+com\leangsim\phoneshope\dto\ProductSoldDTO.class
 com\leangsim\phoneshope\dto\BrandDTO.class
+com\leangsim\phoneshope\dto\SaleDetailDTO.class
 com\leangsim\phoneshope\controller\BrandController.class
 com\leangsim\phoneshope\mapper\ProductMapper.class
 com\leangsim\phoneshope\dto\PaginationDTO$PaginationDTOBuilder.class
 com\leangsim\phoneshope\entity\Sale.class
 com\leangsim\phoneshope\entity\Brand.class
+com\leangsim\phoneshope\dto\SaleDTO.class
 com\leangsim\phoneshope\service\BrandService.class
 com\leangsim\phoneshope\entity\ProductImportHistory.class
 com\leangsim\phoneshope\exception\APIException.class
 com\leangsim\phoneshope\service\ModelService.class
 com\leangsim\phoneshope\exception\ErrorResponse.class
+com\leangsim\phoneshope\repository\SaleDetailRepository.class
 com\leangsim\phoneshope\repository\ModelRepository.class
 com\leangsim\phoneshope\service\ProductService.class
 com\leangsim\phoneshope\repository\BrandRepository.class
@@ -46,3 +55,4 @@ com\leangsim\phoneshope\util\PageUtil.class
 com\leangsim\phoneshope\util\GeneralUtils.class
 com\leangsim\phoneshope\dto\ModelDTO.class
 com\leangsim\phoneshope\exception\ResourceNotFoundException.class
+com\leangsim\phoneshope\service\SaleService.class

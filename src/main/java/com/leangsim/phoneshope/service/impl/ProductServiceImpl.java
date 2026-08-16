@@ -16,6 +16,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
@@ -77,5 +78,17 @@ public class ProductServiceImpl implements ProductService {
         history.setDateImport(importDTO.getImportDate() != null ? importDTO.getImportDate() : LocalDateTime.now());
         history.setPricePerUnit(importDTO.getImportPrice());
         productImportHistoryRepository.save(history);
+    }
+
+    @Override
+    public void setSalePrice(Long productId, BigDecimal price) {
+        Product  product= getById(productId);
+        product.setSalePrice(price);
+        productRepository.save(product);
+    }
+
+    @Override
+    public void validateStock(Long productId, Integer numberOfUnit) {
+
     }
 }

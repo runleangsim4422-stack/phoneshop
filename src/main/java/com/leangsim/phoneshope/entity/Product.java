@@ -1,6 +1,7 @@
 package com.leangsim.phoneshope.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMin;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -32,6 +33,8 @@ public class Product {
     @JoinColumn(name = "color_id")
     private Color color;
 
-    @Column(name = "sale_price", precision = 12, scale = 2)
-    private BigDecimal salePrice;
+    // Prevents negative prices (0.00 is allowed)
+    @DecimalMin(value = "0.00", message = "Sale price cannot be negative")
+    @Column(name = "sale_price", precision = 10, scale = 2)
+    private BigDecimal salePrice;;
 }
