@@ -2,6 +2,7 @@ package com.leangsim.phoneshope.controller;
 
 import com.leangsim.phoneshope.dto.SaleDTO;
 import com.leangsim.phoneshope.service.SaleService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +15,7 @@ public class SaleController {
     private final SaleService saleService;
 
     @PostMapping
-    public ResponseEntity<?> sell(@RequestBody SaleDTO saleDTO) {
+    public ResponseEntity<?> sell(@Valid @RequestBody SaleDTO saleDTO) {
         saleService.sell(saleDTO);
         return ResponseEntity.ok().build();
     }

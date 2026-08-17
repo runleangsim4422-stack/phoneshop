@@ -5,6 +5,7 @@ import com.leangsim.phoneshope.dto.PageDTO;
 import com.leangsim.phoneshope.entity.Brand;
 import com.leangsim.phoneshope.mapper.BrandMapper;
 import com.leangsim.phoneshope.service.BrandService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class BrandController {
     }
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody BrandDTO brandDTO) {
+    public ResponseEntity<?> create(@Valid @RequestBody BrandDTO brandDTO) {
         Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
         brand = brandService.create(brand);
         return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));
@@ -46,7 +47,7 @@ public class BrandController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<?> update(@PathVariable("id") Long brandId, @RequestBody BrandDTO brandDTO) {
+    public ResponseEntity<?> update(@Valid @PathVariable("id") Long brandId, @RequestBody BrandDTO brandDTO) {
         Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
         Brand updatedBrand = brandService.update(brandId, brand);
         return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updatedBrand));

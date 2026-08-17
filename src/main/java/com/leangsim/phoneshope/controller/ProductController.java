@@ -1,5 +1,6 @@
 package com.leangsim.phoneshope.controller;
 
+import com.leangsim.phoneshope.dto.ImportResultDTO;
 import com.leangsim.phoneshope.dto.PageDTO;
 import com.leangsim.phoneshope.dto.PriceDTO;
 import com.leangsim.phoneshope.dto.ProductDTO;
@@ -9,10 +10,12 @@ import com.leangsim.phoneshope.mapper.ProductMapper;
 import com.leangsim.phoneshope.service.ColorService;
 import com.leangsim.phoneshope.service.ModelService;
 import com.leangsim.phoneshope.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;
 
@@ -27,7 +30,7 @@ public class ProductController {
     private final ColorService colorService;
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody ProductDTO productDTO) {
+    public ResponseEntity<?> create(@Valid @RequestBody ProductDTO productDTO) {
         Product product = productMapper.toProduct(productDTO);
 
         if (productDTO.getModelId() != null) {
@@ -61,7 +64,7 @@ public class ProductController {
     }
 
     @PostMapping("import")
-    public ResponseEntity<?> importProduct(@RequestBody ProductImportDTO importDTO) {
+    public ResponseEntity<?> importProduct (@Valid @RequestBody ProductImportDTO importDTO) {
         productService.importProduct(importDTO);
         return ResponseEntity.ok("Import success");
     }
@@ -72,5 +75,25 @@ public class ProductController {
         productService.setSalePrice(productId,priceDTO.getPrice());
         return ResponseEntity.ok("Set Sale Price success");
     }
+
+    @PostMapping("upload-excel")
+    public ResponseEntity<?> uploadExcel(@RequestParam("file") MultipartFile file) {
+        if (file.isEmpty()) {
+            return ResponseEntity.badRequest().body("File is empty");
+        }
+        ImportResultDTO result = productService.uploadExcel(file);
+        return ResponseEntity.ok(result);
+    }
+        /*if (file.isEmpty()) {
+            return ResponseEntity.ok().body("File is empty");
+        }
+
+        List<ProductExcelDTO> products = excelReaderService.readProductExcel(file);
+        productService.uploadProducts(products);
+        return ResponseEntity.ok("Uploaded " + products.size() + " products successfully");
+         */
+
+
+
 
 }

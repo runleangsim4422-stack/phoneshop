@@ -1,32 +1,17 @@
 package com.leangsim.phoneshope.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
 public class ModelDTO {
 
     private Long id;
+
+    @NotBlank(message = "Model name can't be blank")
     private String name;
+
+    @NotNull(message = "Brand id can't be null")
     private Long brandId;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Long getBrandId() {
-        return brandId;
-    }
-
-    public void setBrandId(Long brandId) {
-        this.brandId = brandId;
-    }
 }

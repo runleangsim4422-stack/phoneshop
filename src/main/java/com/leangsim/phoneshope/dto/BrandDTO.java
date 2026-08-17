@@ -1,12 +1,13 @@
 package com.leangsim.phoneshope.dto;
 
-import jakarta.persistence.Entity;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
 public class BrandDTO {
-    private Integer id;
-    private String name;
-    private Integer vs;
 
+    private Long id;
+
+    @NotBlank(message = "Brand name can't be blank")
+    private String name;
 }

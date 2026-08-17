@@ -5,6 +5,8 @@ D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\p
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\ProductController.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\SaleController.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\BrandDTO.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\ImportErrorDTO.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\ImportResultDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\ModelDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\PageDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\PaginationDTO.java

@@ -5,6 +5,7 @@ import com.leangsim.phoneshope.entity.Brand;
 import com.leangsim.phoneshope.entity.Model;
 import com.leangsim.phoneshope.service.BrandService;
 import com.leangsim.phoneshope.service.ModelService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +24,7 @@ public class ModelController {
     }
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody ModelDTO modelDTO) {
+    public ResponseEntity<?> create(@Valid @RequestBody ModelDTO modelDTO) {
         Model model = new Model();
         model.setName(modelDTO.getName());
 
@@ -55,7 +56,7 @@ public class ModelController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<?> update(@PathVariable Long id,             // ← Long
+    public ResponseEntity<?> update(@Valid @PathVariable Long id,             // ← Long
                                     @RequestBody ModelDTO modelDTO) {
         Model modelUpdate = new Model();
         modelUpdate.setName(modelDTO.getName());

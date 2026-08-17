@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-08-16T12:10:18+0700",
+    date = "2026-08-17T11:02:30+0700",
     comments = "version: 1.6.3, compiler: javac, environment: Java 26.0.1 (Oracle Corporation)"
 )
 @Component
@@ -25,14 +25,8 @@ public class ProductMapperImpl implements ProductMapper {
 
         ProductDTO productDTO = new ProductDTO();
 
-        Long id = productModelId( product );
-        if ( id != null ) {
-            productDTO.setModelId( id.intValue() );
-        }
-        Long id1 = productColorId( product );
-        if ( id1 != null ) {
-            productDTO.setColorId( id1.intValue() );
-        }
+        productDTO.setModelId( productModelId( product ) );
+        productDTO.setColorId( productColorId( product ) );
         productDTO.setId( product.getId() );
         productDTO.setName( product.getName() );
         productDTO.setImagePath( product.getImagePath() );
