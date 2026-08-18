@@ -28,7 +28,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.*;
 
 @Service
@@ -90,7 +90,7 @@ public class ProductServiceImpl implements ProductService {
         ProductImportHistory history = new ProductImportHistory();
         history.setProduct(product);
         history.setImportUnit(unit);
-        history.setDateImport(LocalDateTime.now());
+        history.setDateImport(LocalDate.now());
         history.setPricePerUnit(importDTO.getImportPrice());
         productImportHistoryRepository.save(history);
     }

@@ -3,6 +3,7 @@ D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\p
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\BrandController.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\ModelController.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\ProductController.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\ReportController.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\SaleController.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\BrandDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\ImportErrorDTO.java
@@ -32,6 +33,7 @@ D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\p
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\mapper\ModelMapper.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\mapper\ProductMapper.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\PhoneshopeApplication.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\projection\ProductSold.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\repository\BrandRepository.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\repository\ColorRepository.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\repository\ModelRepository.java
@@ -45,9 +47,11 @@ D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\p
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\impl\ColorServiceImpl.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\impl\ModelServiceImpl.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\impl\ProductServiceImpl.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\impl\ReportServiceImpl.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\impl\SaleServiceImpl.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\ModelService.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\ProductService.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\ReportService.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\SaleService.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\spec\BrandFilter.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\spec\BrandSpec.java

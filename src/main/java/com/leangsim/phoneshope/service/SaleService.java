@@ -10,4 +10,5 @@ public interface SaleService {
     void sell(SaleDTO saleDTO);
     SaleResponseDTO getById(Long id);
     List<SaleResponseDTO> getAll();
+    void cancelSale(Long saleId);
 }

@@ -27,6 +27,6 @@ public interface ProductMapper {
     @Mapping(target = "product", source = "product")
     @Mapping(target = "importUnit", source = "productImportDTO.importUnit")
     @Mapping(target = "pricePerUnit", source = "productImportDTO.importPrice")
-    @Mapping(target = "dateImport", source = "productImportDTO.importDate")
+    @Mapping(target = "dateImport", ignore = true)
     ProductImportHistory toProductImportHistory(ProductImportDTO productImportDTO, Product product);
 }

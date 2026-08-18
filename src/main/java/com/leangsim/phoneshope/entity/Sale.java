@@ -3,6 +3,7 @@ package com.leangsim.phoneshope.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -18,7 +19,7 @@ public class Sale {
     private Long id;
 
     @Column(name = "sold_date")
-    private LocalDateTime soldDate;
+    private LocalDate soldDate;
 
     @OneToMany(mappedBy = "sale", fetch = FetchType.EAGER)
     private List<SaleDetail> saleDetails;

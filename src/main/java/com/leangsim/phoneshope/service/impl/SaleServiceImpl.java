@@ -54,9 +54,46 @@ public class SaleServiceImpl implements SaleService {
                 .toList();
     }
 
+    @Override
+    @Transactional
+    public void cancelSale(Long saleId) {
+        // 1. Check Sale
+        Sale sale = saleRepository.findById(saleId)
+                .orElseThrow(() -> new APIException(HttpStatus.NOT_FOUND, "Sale not found with id: " + saleId));
+
+        // 2. Found SaleDetails by saleId
+        List<SaleDetail> saleDetails = saleDetailRepository.findBySaleId(saleId);
+
+        // 3. Return stock
+        saleDetails.forEach(detail -> {
+            Product product = detail.getProduct();
+            product.setAvailableUnit(product.getAvailableUnit() + detail.getUnit());
+            productRepository.save(product);
+        });
+
+        // 4. Delete SaleDetails
+        saleDetailRepository.deleteAll(saleDetails);
+
+        // 5. Delete Sale
+        saleRepository.delete(sale);
+    }
+
+
     private void saveSale(SaleDTO saleDTO) {
         Sale sale = new Sale();
-        sale.setSoldDate(saleDTO.getSaleDate());
+
+        // Handles type compatibility depending on whether Sale entity or SaleDTO uses LocalDate/LocalDateTime
+        if (saleDTO.getSaleDate() != null) {
+            // If sale.setSoldDate accepts LocalDate and saleDTO.getSaleDate() returns LocalDate:
+            // sale.setSoldDate(saleDTO.getSaleDate());
+
+            // If one is LocalDate and the other is LocalDateTime, use one of these conversions:
+            // sale.setSoldDate(saleDTO.getSaleDate().atStartOfDay()); // LocalDate -> LocalDateTime
+            // sale.setSoldDate(saleDTO.getSaleDate().toLocalDate());  // LocalDateTime -> LocalDate
+
+            sale.setSoldDate(saleDTO.getSaleDate());
+        }
+
         Sale savedSale = saleRepository.save(sale);
 
         List<SaleDetail> saleDetails = saleDTO.getProducts().stream()
@@ -104,7 +141,14 @@ public class SaleServiceImpl implements SaleService {
     private SaleResponseDTO toResponseDTO(Sale sale) {
         SaleResponseDTO dto = new SaleResponseDTO();
         dto.setId(sale.getId());
-        dto.setSoldDate(sale.getSoldDate());
+
+        // Converts to LocalDate or sets directly based on your entity/dto configuration
+        if (sale.getSoldDate() != null) {
+            // If sale.getSoldDate() returns LocalDateTime and dto.setSoldDate accepts LocalDate:
+            // dto.setSoldDate(sale.getSoldDate().toLocalDate());
+
+            dto.setSoldDate(sale.getSoldDate());
+        }
 
         List<SaleDetailDTO> details = sale.getSaleDetails().stream()
                 .map(sd -> {

@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/sales")
 @RequiredArgsConstructor
@@ -28,6 +30,12 @@ public class SaleController {
     @GetMapping
     public ResponseEntity<?> getAll() {
         return ResponseEntity.ok(saleService.getAll());
+    }
+
+    @PostMapping("{id}/cancel")
+    public ResponseEntity<?> cancelSale(@PathVariable Long id) {
+        saleService.cancelSale(id);
+        return ResponseEntity.ok().build();
     }
 
     /*

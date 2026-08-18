@@ -6,6 +6,7 @@ com\leangsim\phoneshope\dto\PageDTO.class
 com\leangsim\phoneshope\controller\ModelController.class
 com\leangsim\phoneshope\config\CorsConfig$1.class
 com\leangsim\phoneshope\repository\ProductRepository.class
+com\leangsim\phoneshope\service\ReportService.class
 com\leangsim\phoneshope\exception\GlogalExceptionHandler.class
 com\leangsim\phoneshope\service\ColorService.class
 com\leangsim\phoneshope\mapper\BrandMapper.class
@@ -45,8 +46,10 @@ com\leangsim\phoneshope\entity\Brand.class
 com\leangsim\phoneshope\dto\ImportErrorDTO.class
 com\leangsim\phoneshope\dto\SaleDTO.class
 com\leangsim\phoneshope\service\BrandService.class
+com\leangsim\phoneshope\projection\ProductSold.class
 com\leangsim\phoneshope\entity\ProductImportHistory.class
 com\leangsim\phoneshope\dto\ImportResultDTO.class
+com\leangsim\phoneshope\controller\ReportController.class
 com\leangsim\phoneshope\exception\APIException.class
 com\leangsim\phoneshope\service\ModelService.class
 com\leangsim\phoneshope\exception\ErrorResponse.class
@@ -55,6 +58,7 @@ com\leangsim\phoneshope\repository\ModelRepository.class
 com\leangsim\phoneshope\service\ProductService.class
 com\leangsim\phoneshope\repository\BrandRepository.class
 com\leangsim\phoneshope\util\PageUtil.class
+com\leangsim\phoneshope\service\impl\ReportServiceImpl.class
 com\leangsim\phoneshope\util\GeneralUtils.class
 com\leangsim\phoneshope\dto\ModelDTO.class
 com\leangsim\phoneshope\exception\ResourceNotFoundException.class

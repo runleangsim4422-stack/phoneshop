@@ -17,6 +17,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -57,7 +58,7 @@ public class SaleServiceTest {
         productSoldDTO.setNumberOfUnit(2);
 
         SaleDTO saleDTO = new SaleDTO();
-        saleDTO.setSaleDate(LocalDateTime.now());
+        saleDTO.setSaleDate(LocalDate.now());
         saleDTO.setProducts(List.of(productSoldDTO));
 
         Sale savedSale = new Sale();
@@ -90,7 +91,7 @@ public class SaleServiceTest {
         productSoldDTO.setNumberOfUnit(5);
 
         SaleDTO saleDTO = new SaleDTO();
-        saleDTO.setSaleDate(LocalDateTime.now());
+        saleDTO.setSaleDate(LocalDate.now());
         saleDTO.setProducts(List.of(productSoldDTO));
 
         when(productService.getById(productId)).thenReturn(product);
@@ -117,7 +118,7 @@ public class SaleServiceTest {
 
         Sale sale = new Sale();
         sale.setId(saleId);
-        sale.setSoldDate(LocalDateTime.now());
+        sale.setSoldDate(LocalDate.now());
         sale.setSaleDetails(List.of(detail));
 
         when(saleRepository.findById(saleId)).thenReturn(Optional.of(sale));
@@ -153,12 +154,12 @@ public class SaleServiceTest {
 
         Sale sale1 = new Sale();
         sale1.setId(1L);
-        sale1.setSoldDate(LocalDateTime.now());
+        sale1.setSoldDate(LocalDate.now());
         sale1.setSaleDetails(List.of(detail));
 
         Sale sale2 = new Sale();
         sale2.setId(2L);
-        sale2.setSoldDate(LocalDateTime.now());
+        sale2.setSoldDate(LocalDate.now());
         sale2.setSaleDetails(List.of(detail));
 
         when(saleRepository.findAll()).thenReturn(List.of(sale1, sale2));

@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -17,6 +18,6 @@ public class SaleDTO {
     private List<ProductSoldDTO> products;
 
     @NotNull(message = "Sale date can't be null")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime saleDate;
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate saleDate;
 }

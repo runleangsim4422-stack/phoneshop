@@ -20,7 +20,7 @@ public class ProductImportHistory {
 
     //java 7
     @Column(name = "date_import")
-    private LocalDateTime dateImport;
+    private LocalDate dateImport;
 
     @Column(name = "import_unit")
     private Integer importUnit;
