@@ -1,5 +1,6 @@
 package com.leangsim.phoneshope.repository;
 
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import com.leangsim.phoneshope.projection.ProductSold;
@@ -10,7 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 
-public interface SaleDetailRepository extends JpaRepository<SaleDetail, Long> {
+public interface SaleDetailRepository extends JpaRepository<SaleDetail, Long>, JpaSpecificationExecutor<SaleDetail> {
    List<SaleDetail> findBySaleId(Long saleId);
 
    @Query("""

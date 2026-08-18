@@ -3,6 +3,7 @@ com\leangsim\phoneshope\config\CorsConfig.class
 com\leangsim\phoneshope\spec\BrandFilter.class
 com\leangsim\phoneshope\mapper\ProductMapperImpl.class
 com\leangsim\phoneshope\dto\PageDTO.class
+com\leangsim\phoneshope\spec\SaleDetailFilter.class
 com\leangsim\phoneshope\controller\ModelController.class
 com\leangsim\phoneshope\config\CorsConfig$1.class
 com\leangsim\phoneshope\repository\ProductRepository.class
@@ -27,11 +28,13 @@ com\leangsim\phoneshope\service\impl\ProductServiceImpl$1.class
 com\leangsim\phoneshope\mapper\BrandMapperImpl.class
 com\leangsim\phoneshope\repository\SaleRepository.class
 com\leangsim\phoneshope\service\impl\BrandServiceImpl.class
+com\leangsim\phoneshope\spec\SaleDetailSpec.class
 com\leangsim\phoneshope\spec\BrandSpec.class
 com\leangsim\phoneshope\entity\SaleDetail.class
 com\leangsim\phoneshope\config\SpringFoxConfig.class
 com\leangsim\phoneshope\service\impl\ColorServiceImpl.class
 com\leangsim\phoneshope\controller\ProductController.class
+com\leangsim\phoneshope\dto\ProductReportDTO.class
 com\leangsim\phoneshope\entity\Model.class
 com\leangsim\phoneshope\service\impl\SaleServiceImpl.class
 com\leangsim\phoneshope\dto\ProductImportDTO.class

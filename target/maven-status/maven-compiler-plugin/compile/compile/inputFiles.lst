@@ -14,6 +14,7 @@ D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\p
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\PriceDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\ProductDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\ProductImportDTO.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\ProductReportDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\ProductSoldDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\SaleDetailDTO.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\dto\SaleDTO.java
@@ -55,5 +56,7 @@ D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\p
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\service\SaleService.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\spec\BrandFilter.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\spec\BrandSpec.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\spec\SaleDetailFilter.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\spec\SaleDetailSpec.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\util\GeneralUtils.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\util\PageUtil.java
