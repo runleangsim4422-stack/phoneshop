@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-08-18T15:03:37+0700",
+    date = "2026-08-19T22:58:31+0700",
     comments = "version: 1.6.3, compiler: javac, environment: Java 26.0.1 (Oracle Corporation)"
 )
 @Component
@@ -42,15 +42,15 @@ public class ProductMapperImpl implements ProductMapper {
             return null;
         }
 
-        Product product = new Product();
+        Product.ProductBuilder product = Product.builder();
 
-        product.setId( productDTO.getId() );
-        product.setName( productDTO.getName() );
-        product.setImagePath( productDTO.getImagePath() );
-        product.setAvailableUnit( productDTO.getAvailableUnit() );
-        product.setSalePrice( productDTO.getSalePrice() );
+        product.id( productDTO.getId() );
+        product.name( productDTO.getName() );
+        product.imagePath( productDTO.getImagePath() );
+        product.availableUnit( productDTO.getAvailableUnit() );
+        product.salePrice( productDTO.getSalePrice() );
 
-        return product;
+        return product.build();
     }
 
     @Override
@@ -59,15 +59,15 @@ public class ProductMapperImpl implements ProductMapper {
             return null;
         }
 
-        ProductImportHistory productImportHistory = new ProductImportHistory();
+        ProductImportHistory.ProductImportHistoryBuilder productImportHistory = ProductImportHistory.builder();
 
         if ( productImportDTO != null ) {
-            productImportHistory.setImportUnit( productImportDTO.getImportUnit() );
-            productImportHistory.setPricePerUnit( productImportDTO.getImportPrice() );
+            productImportHistory.importUnit( productImportDTO.getImportUnit() );
+            productImportHistory.pricePerUnit( productImportDTO.getImportPrice() );
         }
-        productImportHistory.setProduct( product );
+        productImportHistory.product( product );
 
-        return productImportHistory;
+        return productImportHistory.build();
     }
 
     private Long productModelId(Product product) {

@@ -24,6 +24,4 @@ public interface ProductService {
 
     void validateStock(Long productId,Integer numberOfUnit);
 
-    ImportResultDTO uploadExcel(MultipartFile file);
-
 }

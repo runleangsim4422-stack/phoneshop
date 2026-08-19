@@ -1,15 +1,20 @@
 package com.leangsim.phoneshope.dto;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class ProductImportDTO {
 
     @NotNull(message = "Product id can't be null")
@@ -21,5 +26,6 @@ public class ProductImportDTO {
     @DecimalMin(value = "0.000001", message = "Price must be greater than 0")
     private BigDecimal importPrice;
 
-    // លុប importDate ចេញ
+    @NotNull(message = "Import date can't be null")
+    private LocalDate importDate; // បន្ថែមត្រង់នេះវិញ
 }

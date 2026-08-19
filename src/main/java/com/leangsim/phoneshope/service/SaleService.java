@@ -1,8 +1,7 @@
 package com.leangsim.phoneshope.service;
 
-import com.leangsim.phoneshope.dto.SaleDTO;
-import com.leangsim.phoneshope.dto.SaleResponseDTO;
-import com.leangsim.phoneshope.entity.Sale;
+import com.leangsim.phoneshope.dto.sale.SaleDTO;
+import com.leangsim.phoneshope.dto.sale.SaleResponseDTO;
 
 import java.util.List;
 

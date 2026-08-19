@@ -2,12 +2,18 @@ package com.leangsim.phoneshope.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
 @Data
 @Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Table(name = "products", uniqueConstraints = {@UniqueConstraint(columnNames = {"model_id","color_i"})})
 public class Product {
 

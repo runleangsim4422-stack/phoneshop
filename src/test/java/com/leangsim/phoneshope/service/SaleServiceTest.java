@@ -1,8 +1,8 @@
 package com.leangsim.phoneshope.service;
 
 import com.leangsim.phoneshope.dto.ProductSoldDTO;
-import com.leangsim.phoneshope.dto.SaleDTO;
-import com.leangsim.phoneshope.dto.SaleResponseDTO;
+import com.leangsim.phoneshope.dto.sale.SaleDTO;
+import com.leangsim.phoneshope.dto.sale.SaleResponseDTO;
 import com.leangsim.phoneshope.entity.Product;
 import com.leangsim.phoneshope.entity.Sale;
 import com.leangsim.phoneshope.entity.SaleDetail;
@@ -18,7 +18,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 

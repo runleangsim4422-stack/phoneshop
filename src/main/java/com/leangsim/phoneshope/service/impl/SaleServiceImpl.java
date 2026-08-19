@@ -1,9 +1,9 @@
 package com.leangsim.phoneshope.service.impl;
 
 import com.leangsim.phoneshope.dto.ProductSoldDTO;
-import com.leangsim.phoneshope.dto.SaleDTO;
-import com.leangsim.phoneshope.dto.SaleDetailDTO;
-import com.leangsim.phoneshope.dto.SaleResponseDTO;
+import com.leangsim.phoneshope.dto.sale.SaleDTO;
+import com.leangsim.phoneshope.dto.sale.SaleDetailDTO;
+import com.leangsim.phoneshope.dto.sale.SaleResponseDTO;
 import com.leangsim.phoneshope.entity.Product;
 import com.leangsim.phoneshope.entity.Sale;
 import com.leangsim.phoneshope.entity.SaleDetail;

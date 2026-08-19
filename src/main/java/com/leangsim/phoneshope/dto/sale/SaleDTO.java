@@ -1,13 +1,13 @@
-package com.leangsim.phoneshope.dto;
+package com.leangsim.phoneshope.dto.sale;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.leangsim.phoneshope.dto.ProductSoldDTO;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Data

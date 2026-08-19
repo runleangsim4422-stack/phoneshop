@@ -1,7 +1,10 @@
 package com.leangsim.phoneshope.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -9,6 +12,9 @@ import java.time.LocalDateTime;
 
 
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name ="Product_import_history")
 public class ProductImportHistory {
@@ -31,7 +37,6 @@ public class ProductImportHistory {
     @ManyToOne
     @JoinColumn(name = "product_id")
     private Product product;
-
 
 
 }

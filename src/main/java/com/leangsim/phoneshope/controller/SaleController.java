@@ -1,13 +1,11 @@
 package com.leangsim.phoneshope.controller;
 
-import com.leangsim.phoneshope.dto.SaleDTO;
+import com.leangsim.phoneshope.dto.sale.SaleDTO;
 import com.leangsim.phoneshope.service.SaleService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/sales")

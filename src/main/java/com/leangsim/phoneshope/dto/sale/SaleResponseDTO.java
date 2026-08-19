@@ -1,4 +1,4 @@
-package com.leangsim.phoneshope.dto;
+package com.leangsim.phoneshope.dto.sale;
 
 import lombok.Data;
 
