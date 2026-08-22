@@ -1,5 +1,7 @@
+com\leangsim\phoneshope\entity\ProductImportHistory$ProductImportHistoryBuilder.class
 com\leangsim\phoneshope\config\CorsConfig.class
 com\leangsim\phoneshope\spec\BrandFilter.class
+com\leangsim\phoneshope\config\security\PasswordConfig.class
 com\leangsim\phoneshope\mapper\ProductMapperImpl.class
 com\leangsim\phoneshope\service\impl\ExcelUploadServiceImpl.class
 com\leangsim\phoneshope\dto\PageDTO.class
@@ -21,6 +23,7 @@ com\leangsim\phoneshope\repository\ProductImportHistoryRepository.class
 com\leangsim\phoneshope\dto\PaginationDTO.class
 com\leangsim\phoneshope\dto\sale\SaleDTO.class
 com\leangsim\phoneshope\entity\Color.class
+com\leangsim\phoneshope\config\security\SecurityConfig.class
 com\leangsim\phoneshope\dto\PriceDTO.class
 com\leangsim\phoneshope\PhoneshopeApplication.class
 com\leangsim\phoneshope\repository\ColorRepository.class
@@ -54,6 +57,7 @@ com\leangsim\phoneshope\dto\ImportErrorDTO.class
 com\leangsim\phoneshope\dto\ProductImportDTO$ProductImportDTOBuilder.class
 com\leangsim\phoneshope\dto\sale\SaleResponseDTO.class
 com\leangsim\phoneshope\service\BrandService.class
+com\leangsim\phoneshope\entity\Product$ProductBuilder.class
 com\leangsim\phoneshope\projection\ProductSold.class
 com\leangsim\phoneshope\entity\ProductImportHistory.class
 com\leangsim\phoneshope\dto\ImportErrorDTO$ImportErrorDTOBuilder.class

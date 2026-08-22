@@ -1,6 +1,10 @@
+com\leangsim\phoneshope\service\ReportServiceTest.class
 com\leangsim\phoneshope\service\ProductServiceTest.class
 com\leangsim\phoneshope\PhoneshopeApplicationTests.class
 com\leangsim\phoneshope\repository\BrandRepositoryTest.class
 com\leangsim\phoneshope\service\BrandServiceTest.class
+com\leangsim\phoneshope\util\ReportTestHelper.class
+com\leangsim\phoneshope\controller\ReportControllerTest.class
+com\leangsim\phoneshope\controller\SaleControllerTest.class
 com\leangsim\phoneshope\service\SaleServiceTest.class
 com\leangsim\phoneshope\util\GeneralUtilsTest.class
