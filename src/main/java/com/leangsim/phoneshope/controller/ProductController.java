@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -32,6 +33,7 @@ public class ProductController {
     private final ColorService colorService;
     private final ExcelUploadService excelUploadService;
 
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @PostMapping
     public ResponseEntity<ProductDTO> create(@Valid @RequestBody ProductDTO productDTO) {
         Product product = productMapper.toProduct(productDTO);
@@ -48,30 +50,35 @@ public class ProductController {
         return ResponseEntity.ok(productMapper.toProductDTO(product));
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'SALE', 'USER')")
     @GetMapping
     public ResponseEntity<PageDTO> getProducts(@RequestParam(required = false) Map<String, String> params) {
         Page<Product> page = productService.getProducts(params);
         return ResponseEntity.ok(new PageDTO(page));
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'SALE', 'USER')")
     @GetMapping("{id}")
     public ResponseEntity<ProductDTO> getById(@PathVariable Long id) {
         Product product = productService.getById(id);
         return ResponseEntity.ok(productMapper.toProductDTO(product));
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @PostMapping("import")
     public ResponseEntity<String> importProduct(@Valid @RequestBody ProductImportDTO importDTO) {
         productService.importProduct(importDTO);
         return ResponseEntity.ok("Import success");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @PostMapping("{productId}/setSalePrice")
     public ResponseEntity<String> setSalePrice(@PathVariable Long productId, @RequestBody PriceDTO priceDTO) {
         productService.setSalePrice(productId, priceDTO.getPrice());
         return ResponseEntity.ok("Set Sale Price success");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @PostMapping(value = "upload-excel", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ImportResultDTO> uploadExcel(@RequestParam("file") MultipartFile file) {
         if (file == null || file.isEmpty()) {

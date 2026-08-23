@@ -7,6 +7,7 @@ import com.leangsim.phoneshope.service.BrandService;
 import com.leangsim.phoneshope.service.ModelService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +24,7 @@ public class ModelController {
         this.brandService = brandService;
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @PostMapping
     public ResponseEntity<?> create(@Valid @RequestBody ModelDTO modelDTO) {
         Model model = new Model();
@@ -37,24 +39,28 @@ public class ModelController {
         return ResponseEntity.ok(toDTO(saved));
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'SALE', 'USER')")
     @GetMapping
     public ResponseEntity<?> getAll() {
         List<Model> models = modelService.getAll();
         return ResponseEntity.ok(models.stream().map(this::toDTO).toList());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'SALE', 'USER')")
     @GetMapping("{id}")
     public ResponseEntity<?> getById(@PathVariable Long id) {          // ← Long
         Model model = modelService.getById(id);
         return ResponseEntity.ok(toDTO(model));
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'SALE', 'USER')")
     @GetMapping("brand/{brandId}")
     public ResponseEntity<?> getByBrand(@PathVariable Long brandId) {  // ← Long
         List<Model> models = modelService.getByBrandId(brandId);
         return ResponseEntity.ok(models.stream().map(this::toDTO).toList());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @PutMapping("{id}")
     public ResponseEntity<?> update(@Valid @PathVariable Long id,             // ← Long
                                     @RequestBody ModelDTO modelDTO) {

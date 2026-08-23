@@ -1,5 +1,7 @@
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\config\CorsConfig.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\config\security\PasswordConfig.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\config\security\PermissionEnum.java
+D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\config\security\RoleEnum.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\config\security\SecurityConfig.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\config\SpringFoxConfig.java
 D:\My_Data\Year_2\Spring Boot\phoneshope\phoneshope\src\main\java\com\leangsim\phoneshope\controller\BrandController.java

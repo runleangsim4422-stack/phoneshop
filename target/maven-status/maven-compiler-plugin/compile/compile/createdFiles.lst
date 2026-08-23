@@ -1,4 +1,5 @@
 com\leangsim\phoneshope\entity\ProductImportHistory$ProductImportHistoryBuilder.class
+com\leangsim\phoneshope\config\security\PermissionEnum.class
 com\leangsim\phoneshope\config\CorsConfig.class
 com\leangsim\phoneshope\spec\BrandFilter.class
 com\leangsim\phoneshope\config\security\PasswordConfig.class
@@ -18,6 +19,7 @@ com\leangsim\phoneshope\service\ColorService.class
 com\leangsim\phoneshope\mapper\BrandMapper.class
 com\leangsim\phoneshope\mapper\ModelMapperImpl.class
 com\leangsim\phoneshope\controller\SaleController.class
+com\leangsim\phoneshope\config\security\RoleEnum.class
 com\leangsim\phoneshope\service\impl\ProductServiceImpl.class
 com\leangsim\phoneshope\repository\ProductImportHistoryRepository.class
 com\leangsim\phoneshope\dto\PaginationDTO.class
