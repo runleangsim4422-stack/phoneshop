@@ -2,6 +2,7 @@ com\leangsim\phoneshope\entity\ProductImportHistory$ProductImportHistoryBuilder.
 com\leangsim\phoneshope\config\security\PermissionEnum.class
 com\leangsim\phoneshope\config\CorsConfig.class
 com\leangsim\phoneshope\spec\BrandFilter.class
+com\leangsim\phoneshope\config\jwt\TokenVerifyFilter.class
 com\leangsim\phoneshope\config\security\PasswordConfig.class
 com\leangsim\phoneshope\mapper\ProductMapperImpl.class
 com\leangsim\phoneshope\service\impl\ExcelUploadServiceImpl.class
@@ -47,6 +48,7 @@ com\leangsim\phoneshope\service\impl\ColorServiceImpl.class
 com\leangsim\phoneshope\controller\ProductController.class
 com\leangsim\phoneshope\entity\Model.class
 com\leangsim\phoneshope\service\impl\SaleServiceImpl.class
+com\leangsim\phoneshope\controller\AuthController.class
 com\leangsim\phoneshope\dto\ProductImportDTO.class
 com\leangsim\phoneshope\dto\ProductSoldDTO.class
 com\leangsim\phoneshope\dto\BrandDTO.class
@@ -56,6 +58,7 @@ com\leangsim\phoneshope\dto\PaginationDTO$PaginationDTOBuilder.class
 com\leangsim\phoneshope\entity\Sale.class
 com\leangsim\phoneshope\entity\Brand.class
 com\leangsim\phoneshope\dto\ImportErrorDTO.class
+com\leangsim\phoneshope\util\JwtUtil.class
 com\leangsim\phoneshope\dto\ProductImportDTO$ProductImportDTOBuilder.class
 com\leangsim\phoneshope\dto\sale\SaleResponseDTO.class
 com\leangsim\phoneshope\service\BrandService.class
@@ -67,6 +70,7 @@ com\leangsim\phoneshope\dto\ImportResultDTO.class
 com\leangsim\phoneshope\controller\ReportController.class
 com\leangsim\phoneshope\exception\APIException.class
 com\leangsim\phoneshope\service\ModelService.class
+com\leangsim\phoneshope\config\jwt\LoginRequest.class
 com\leangsim\phoneshope\exception\ErrorResponse.class
 com\leangsim\phoneshope\repository\SaleDetailRepository.class
 com\leangsim\phoneshope\repository\ModelRepository.class

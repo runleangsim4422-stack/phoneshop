@@ -23,6 +23,6 @@ public class SpringFoxConfig {
                                 .email("your-email@example.com"))
                         .license(new License()
                                 .name("Apache 2.0")
-                                .url("http://www.apache.org/licenses/LICENSE-2.0.html")));
+                                .url("http://localhost:8080/swagger-ui/index.html#/")));
     }
 }
